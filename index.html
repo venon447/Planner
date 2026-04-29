@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultra Planner</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0f2027;color:white}
+.nav{padding:15px;background:#111;text-align:center}
+.main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.card{background:#1c1c1c;padding:15px;border-radius:15px;transition:.3s}
+.card:hover{transform:scale(1.03)}
+input,textarea{width:100%;padding:10px;margin-top:10px;border-radius:8px;border:none}
+button{width:100%;padding:10px;margin-top:10px;border:none;border-radius:10px;background:#00ffcc}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cell{padding:10px;background:#222;border-radius:8px;text-align:center}
+li{display:flex;justify-content:space-between;margin-top:8px;background:#222;padding:8px;border-radius:8px}
+.progress{height:8px;background:#333;border-radius:10px}
+.bar{height:100%;width:0;background:#00ffcc}
+</style>
+</head>
+
+<body>
+<div class="nav"><h2>🚀 Ultra Planner</h2></div>
+
+<div class="main">
+
+<!-- TASK -->
+<div class="card">
+<h3>Tasks</h3>
+<input id="task">
+<button onclick="addTask()">Add</button>
+<ul id="list"></ul>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+
+<!-- CALENDAR -->
+<div class="card">
+<h3>Calendar</h3>
+<div id="calendar"></div>
+</div>
+
+<!-- TIMETABLE -->
+<div class="card">
+<h3>Week Plan</h3>
+<div class="grid" id="grid"></div>
+</div>
+
+<!-- NOTES -->
+<div class="card">
+<h3>Notes</h3>
+<textarea id="notes"></textarea>
+<button onclick="saveNotes()">Save</button>
+</div>
+
+</div>
+
+<script>
+let total=0,done=0;
+
+// tasks
+function addTask(){
+let val=task.value;if(!val)return;
+total++;
+let li=document.createElement("li");
+li.innerHTML=val;
+li.onclick=()=>{li.style.textDecoration="line-through";done++;update()};
+list.appendChild(li);
+localStorage.setItem("tasks",list.innerHTML);
+task.value="";
+}
+
+function update(){
+bar.style.width=(done/total*100)+"%";
+}
+
+// calendar
+let d=new Date();
+calendar.innerHTML=d.toDateString();
+
+// timetable
+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(day=>{
+let div=document.createElement("div");
+div.className="cell";
+div.innerHTML=day;
+div.onclick=()=>{let x=prompt("Plan");if(x)div.innerHTML=day+"<br>"+x;}
+grid.appendChild(div);
+});
+
+// notes
+function saveNotes(){
+localStorage.setItem("notes",notes.value);
+}
+notes.value=localStorage.getItem("notes")||"";
+</script>
+</body>
+</html>
